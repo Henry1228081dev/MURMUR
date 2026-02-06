@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Ink: Transcription View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff4d00",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#1a1a18",
+                        "parchment-dark": "#23150f",
+                        "ink-shadow": "#0d0d0c"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.letterpress-inset {
+    box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.4), inset -2px -2px 6px rgba(255, 255, 255, 0.05)
+    }
+.letterpress-button-active {
+    box-shadow: inset 6px 6px 12px rgba(0, 0, 0, 0.5), inset -4px -4px 12px rgba(255, 255, 255, 0.02)
+    }
+.letterpress-button-raised {
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.6), -2px -2px 10px rgba(255, 255, 255, 0.05)
+    }
+.grain-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAOtSTiUu4OIgEGbGxHVGDzvX5gXvi7cIN76dfHTMYi2i1xI8mnVlKxNKtCq73umD6ufM0NL0AW1eiogs_xTWiTQU2He0YMqB-156jF8H_IozNCjjiHyYE5KxQLqIUNNmcS8M7CqYq0dJufQNyEIICSagAyeyTlVPxme_0VNoU11Ix4QRwNqHwk3qOCdkvTUKeg2eYOdJ9n-PCJM657uOUPXtXklOuE-U3kRjkYv5a923WKvN0doHIpBL98KegbVWJH-U_8flPMh9U);
+    opacity: 0.08;
+    pointer-events: none
+    }
+.cursor-blink {
+    animation: blink 1s step-end infinite
+    }
+@keyframes blink {
+    from, to {
+        border-color: transparent;
+        } 50% {
+        border-color: #ff4d00;
+        }
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 antialiased overflow-hidden h-screen flex flex-col">
+<!-- Subtle Grain Texture Layer -->
+<div class="fixed inset-0 grain-overlay z-50"></div>
+<!-- Status Header -->
+<header class="relative z-10 pt-12 pb-4 px-6 bg-background-light dark:bg-background-dark">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-mono text-[10px] tracking-widest font-bold uppercase dark:text-gray-400">Status: Ready</span>
+</div>
+<div class="flex items-center gap-3 bg-black/20 dark:bg-black/40 px-3 py-1 rounded-full border border-white/5">
+<span class="font-mono text-[10px] tracking-tight font-bold dark:text-gray-500">ENGINE: <span class="dark:text-white">PARAKEET_V3_LOCAL</span></span>
+<div class="h-3 w-[1px] bg-white/10"></div>
+<span class="font-mono text-[10px] tracking-tight font-bold dark:text-primary">12MS</span>
+</div>
+</div>
+</header>
+<!-- Main Letterpress Viewport -->
+<main class="flex-1 px-6 pb-6 relative z-10 flex flex-col">
+<div class="flex-1 bg-background-light dark:bg-parchment-dark rounded-xl letterpress-inset p-8 overflow-y-auto relative border border-white/5">
+<!-- Transcription Content -->
+<div class="space-y-6 max-w-2xl mx-auto">
+<p class="text-2xl md:text-3xl font-medium leading-relaxed dark:text-gray-200">
+                    The <span class="text-primary font-bold">local-intelligence</span> engine is now processing audio in real-time. 
+                    Unlike cloud solutions, every syllable is rendered directly on your silicon.
+                </p>
+<p class="text-2xl md:text-3xl font-medium leading-relaxed dark:text-gray-400">
+                    The tactile ink is generated using <span class="text-primary font-bold">on-device</span> synthesis. 
+                    We ensure total <span class="text-primary font-bold">privacy</span> by never allowing data to leave the physical perimeter of this device.
+                </p>
+<div class="inline-block border-l-2 border-primary h-8 ml-1 cursor-blink"></div>
+</div>
+<!-- Scroll Shadow Overlays -->
+<div class="absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-parchment-dark to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-parchment-dark to-transparent opacity-60"></div>
+</div>
+</main>
+<!-- Footer Action Bar -->
+<footer class="relative z-10 px-6 pt-2 pb-12 flex items-center justify-between gap-6">
+<!-- Secondary Action: Copy -->
+<button class="flex items-center justify-center size-14 rounded-full bg-background-light dark:bg-parchment-dark border border-white/5 letterpress-button-raised active:translate-y-0.5 active:shadow-inner transition-all group">
+<span class="material-symbols-outlined text-gray-500 group-active:text-primary">content_copy</span>
+</button>
+<!-- Primary Action: Start Recording -->
+<button class="flex-1 h-14 bg-primary rounded-full letterpress-button-raised flex items-center justify-center gap-3 active:translate-y-0.5 transition-all">
+<span class="material-symbols-outlined text-white text-3xl font-bold">mic</span>
+<span class="text-white font-bold tracking-tight text-lg">START RECORDING</span>
+</button>
+<!-- Secondary Action: Settings -->
+<button class="flex items-center justify-center size-14 rounded-full bg-background-light dark:bg-parchment-dark border border-white/5 letterpress-button-raised active:translate-y-0.5 active:shadow-inner transition-all group">
+<span class="material-symbols-outlined text-gray-500 group-active:text-primary">settings_input_component</span>
+</button>
+</footer>
+<!-- Stats Component Replacement Integrated into Design -->
+<div class="px-6 pb-8 z-10">
+<div class="bg-black/20 rounded-lg p-4 flex flex-col gap-3 border border-white/5">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[10px] uppercase font-bold text-gray-500">Signal Integrity</span>
+<span class="font-mono text-[10px] font-bold text-primary">88%</span>
+</div>
+<div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</body></html>

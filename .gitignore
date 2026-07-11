@@ -1,26 +1,26 @@
-# AI Models (CRITICAL: Do not upload to GitHub as they are too large)
-*.gguf
-*.bin
-*.tflite
-*.onnx
-Local\ ai\ models/
-app/src/main/assets/*.bin
-app/src/main/assets/*.tflite
-app/src/main/assets/*.gguf
-app/src/main/assets/parakeet*
-
-# Android Studio / Gradle
-.gradle/
-build/
-app/build/
-*.iml
-.idea/
-local.properties
+# OS
 .DS_Store
-captures/
-.externalNativeBuild/
-.cxx/
+Thumbs.db
+desktop.ini
 
-# Kotlin/JVM
-*.class
-*.log
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv
+venv/
+env/
+
+# Large binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.mp4
+*.webm
+*.pdf
+*.zip
+*.tar.gz
+*.iso
+*.bin

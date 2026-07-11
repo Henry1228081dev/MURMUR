@@ -1,50 +1,40 @@
-# Murmur - Production-Ready Local AI Assistant
+# Murmur 🎙️
 
-Murmur is a privacy-first, offline-intelligence Android application that provides real-time transcription and AI-driven insights. It is a powerful on-device alternative to Wispr Flow.
+Meet Murmur—a gorgeous, ultra-lightweight dictation app for Windows that actually types out what you say, right where your cursor is. 
 
-## Core Features
+We got tired of clunky voice-to-text apps that feel like they belong in the 90s, so we built something better. Murmur uses Groq’s lightning-fast Whisper models under the hood, meaning it hears you instantly and gets your words on screen faster than you can blink. And thanks to some clever LLM magic, it even fixes your punctuation and formatting on the fly!
 
-- **Live Ink**: Real-time, offline transcription using **Parakeet v3**. Every syllable is rendered directly on your silicon with zero latency.
-- **The Polisher**: AI-driven formatting using **Llama 3.2 1B**. It removes stutters and formats text into professional messages.
-- **Interrogate**: A local RAG (Retrieval-Augmented Generation) agent that allows you to chat with your transcripts. Ask questions like "What was that address I mentioned?"
+## Why you'll love it
+- **Hold-to-talk**: Just press and hold `F9`, speak your mind, and release. No awkward toggles.
+- **Auto-types anywhere**: It types directly into whatever app or text box you currently have open.
+- **Smart Refinement**: Say goodbye to "comma" and "period" commands. Murmur automatically structures your sentences.
+- **Looks amazing**: We built it with native Win32 acrylic/mica blur effects, so it looks like a premium, native part of your desktop.
+- **Featherweight**: Built with pure Python. No bloated Electron framework eating up your RAM.
 
-## Technology Stack
-
-- **Language**: Kotlin
-- **UI Framework**: Jetpack Compose (Modern, Reactive UI)
-- **AI Engines**:
-  - **MediaPipe GenAI Tasks**: For Llama 3.2 1B inference.
-  - **MediaPipe Audio Tasks**: For local transcription processing.
-- **Architecture**: MVVM with Clean Architecture principles.
+![Murmur App UI](docs/pill_preview.png)
+*(The slick little pill that pops up when it's listening to you)*
 
 ## Getting Started
 
-### Prerequisites
+1. **Install Python**: Make sure you have Python installed on your PC.
+2. **Grab the dependencies**: 
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Fire it up**: 
+   ```bash
+   python src/main.py
+   ```
+4. **Hook it up**: The first time it opens, just pop your Groq API key into the settings drawer. That's it!
 
-1.  **Android Studio Hedgehog** (or newer).
-2.  **SDK 34** (Android 14) installed.
-3.  **Physical Device**: A device with a modern NPU (Snapdragon 8 Gen 2+, Google Tensor G2+, etc.) is recommended for optimal LLM performance.
+## How to use it
+- **Hold `F9`** to start talking.
+- **Let go of `F9`** to stop. Murmur will instantly paste the text right at your cursor.
+- **Need settings?** Just click the little Murmur icon in your system tray to open the dashboard, change your mic, or update your API key.
 
-### AI Model Setup
-
-Due to size constraints, the AI models must be placed in the `app/src/main/assets` folder:
-
-1.  **Llama 3.2 1B**: Download the `.bin` or `.tflite` model and rename it to `llama_3_2.bin`.
-2.  **Parakeet v3**: Ensure the TFLite/Nemo model is present in the `assets/transcription` directory.
-
-### Build and Run
-
-1.  Clone this repository.
-2.  Sync Gradle.
-3.  Click **Run 'app'** in Android Studio.
-
-## UI Principles (The Stitch System)
-
-The UI follows the **Stitch Design System**, featuring:
-- **Letterpress Insets**: Tactile, debossed viewport areas.
-- **Micro-animations**: Pulsing status indicators and blinking cursors.
-- **High-Fidelity Themes**: Silver, Ochre, Royal, and Crimson "Inks".
-
-## Privacy Guarantee
-
-Murmur is "Sovereign by Design". No audio data or transcriptions ever leave the device. All processing happens within the physical perimeter of the hardware.
+## Want a standalone app?
+If you'd rather have a standard `.exe` file so you don't need to run it from the command line:
+```bash
+python build.py
+```
+You'll find your brand new executable waiting for you in the `dist/` folder!
